@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Twinflame</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #211719;
+  color: #f5e9df;
+  font-family: Georgia, serif;
+}
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: #332326;
+  border: 1px solid #76585b;
+  border-radius: 24px;
+  padding: 28px 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+.label {
+  text-align: center;
+  color: #c6a15b;
+  letter-spacing: 2px;
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+h1 {
+  text-align: center;
+  font-size: 27px;
+  line-height: 1.3;
+  margin: 0 0 28px;
+}
+.question {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.option {
+  width: 100%;
+  display: block;
+  margin: 9px 0;
+  padding: 15px 16px;
+  border: 1px solid #8d6c70;
+  border-radius: 14px;
+  background: #2b1e20;
+  color: #f5e9df;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.option:active { transform: scale(.99); }
+.option.selected {
+  background: #4a3033;
+  border-color: #c6a15b;
+}
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 15px;
+  background: #4a3033;
+  line-height: 1.7;
+}
+.footer {
+  margin-top: 22px;
+  text-align: center;
+  color: #bda9a3;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="label">Twinflame Quiz</div>
+  <h1>Seberapa Dalam Kamu Memahami Koneksi Twinflame?</h1>
+
+  <div class="question">
+    Berapa fase yang ada dalam koneksi Twinflame?
+  </div>
+
+  <button class="option" onclick="answer('A', this)">A. 9</button>
+  <button class="option" onclick="answer('B', this)">B. 8</button>
+  <button class="option" onclick="answer('C', this)">C. 7</button>
+  <button class="option" onclick="answer('D', this)">D. 6</button>
+
+  <div id="result" class="result"></div>
+
+  <div class="footer">Lucent Alchemist</div>
+</div>
+
+<script>
+function answer(choice, button) {
+  document.querySelectorAll('.option').forEach(function(btn) {
+    btn.classList.remove('selected');
+  });
+  button.classList.add('selected');
+
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+
+  if (choice === 'A') {
+    result.innerHTML =
+      '<b>Jawaban benar ✦</b><br><br>' +
+      'Jawaban yang tepat adalah <b>9 fase</b> dalam koneksi Twinflame.';
+  } else {
+    result.innerHTML =
+      '<b>Belum tepat.</b><br><br>' +
+      'Jawaban yang tepat adalah <b>9 fase</b> dalam koneksi Twinflame.';
+  }
+}
+</script>
+
+</body>
+</html>
